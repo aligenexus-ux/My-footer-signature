@@ -1,0 +1,223 @@
+
+<footer class="aligen-footer" dir="rtl">
+
+    <div class="aligen-footer-line"></div>
+
+    <p class="aligen-footer-intro">
+        تمت الهندسة الرقمية والإبداع الفني بواسطة
+    </p>
+
+    <div class="aligen-footer-brand">
+        <div class="aligen-footer-name">علي سهيل</div>
+        <span class="aligen-footer-logo">AliGen Nexus</span>
+    </div>
+
+    <a
+        href="mailto:aligen@alisuhail.com"
+        class="aligen-footer-email"
+        aria-label="التواصل عبر البريد الإلكتروني"
+    >
+        <i class="fas fa-envelope" aria-hidden="true"></i>
+        <span dir="ltr">aligen@alisuhail.com</span>
+    </a>
+
+    <p class="aligen-footer-copyright">
+        جميع الحقوق محفوظة © علي سهيل
+        <span class="aligen-footer-separator">|</span>
+        <span id="aligen-gregorian-year"></span> م
+        <span class="aligen-footer-separator">•</span>
+        <span id="aligen-hijri-year"></span> هـ
+    </p>
+
+</footer>
+
+<style>
+.aligen-footer {
+    --ag-gold: #d4a843;
+    --ag-gold-light: #f3d487;
+    --ag-text: var(--text-color, inherit);
+    --ag-muted: var(--secondary-text-color, #a99b85);
+
+    width: 100%;
+    padding: 35px 16px 25px;
+    margin: 0;
+    text-align: center;
+    font-family: 'Cairo', sans-serif;
+    box-sizing: border-box;
+}
+
+.aligen-footer *,
+.aligen-footer *::before,
+.aligen-footer *::after {
+    box-sizing: border-box;
+}
+
+/* الخط الفاصل */
+
+.aligen-footer-line {
+    width: min(220px, 75%);
+    height: 1px;
+    margin: 0 auto 24px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--ag-gold),
+        transparent
+    );
+    opacity: 0.65;
+}
+
+/* النص التمهيدي */
+
+.aligen-footer-intro {
+    margin: 0 0 18px;
+    color: var(--ag-muted);
+    font-size: 0.88rem;
+    font-weight: 400;
+}
+
+/* الهوية */
+
+.aligen-footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.aligen-footer-name {
+    padding: 7px 27px;
+    color: var(--ag-gold-light);
+    background: rgba(212, 168, 67, 0.08);
+    border: 1px solid rgba(212, 168, 67, 0.65);
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    transition: 0.3s ease;
+}
+
+.aligen-footer-name:hover {
+    color: var(--ag-gold);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgba(212, 168, 67, 0.12);
+}
+
+.aligen-footer-logo {
+    color: var(--ag-text);
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+}
+
+/* البريد الإلكتروني */
+
+.aligen-footer-email {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    color: var(--ag-muted);
+    font-family: 'Poppins', sans-serif;
+    font-size: 0.88rem;
+    text-decoration: none;
+    transition: color 0.25s ease;
+}
+
+.aligen-footer-email i {
+    color: var(--ag-gold);
+}
+
+.aligen-footer-email:hover {
+    color: var(--ag-gold);
+}
+
+.aligen-footer-email:focus-visible {
+    outline: 2px solid var(--ag-gold);
+    outline-offset: 5px;
+}
+
+/* حقوق النشر */
+
+.aligen-footer-copyright {
+    margin: 19px 0 0;
+    color: var(--ag-muted);
+    font-size: 0.78rem;
+    line-height: 1.9;
+    opacity: 0.85;
+}
+
+.aligen-footer-separator {
+    margin: 0 4px;
+    color: var(--ag-gold);
+}
+
+/* الشاشات الصغيرة */
+
+@media (max-width: 480px) {
+    .aligen-footer {
+        padding: 30px 12px 22px;
+    }
+
+    .aligen-footer-intro {
+        font-size: 0.82rem;
+    }
+
+    .aligen-footer-name {
+        font-size: 1.1rem;
+    }
+
+    .aligen-footer-logo {
+        font-size: 1rem;
+    }
+
+    .aligen-footer-email {
+        font-size: 0.82rem;
+    }
+
+    .aligen-footer-copyright {
+        font-size: 0.73rem;
+    }
+}
+
+/* احترام إعدادات تقليل الحركة */
+
+@media (prefers-reduced-motion: reduce) {
+    .aligen-footer *,
+    .aligen-footer *::before,
+    .aligen-footer *::after {
+        transition: none !important;
+        animation: none !important;
+    }
+}
+</style>
+
+<script>
+(function () {
+    "use strict";
+
+    const gregorian = document.getElementById(
+        "aligen-gregorian-year"
+    );
+
+    const hijri = document.getElementById(
+        "aligen-hijri-year"
+    );
+
+    if (!gregorian || !hijri) return;
+
+    const today = new Date();
+
+    gregorian.textContent = today.getFullYear();
+
+    try {
+        hijri.textContent = new Intl.DateTimeFormat(
+            "en-u-ca-islamic-umalqura",
+            { year: "numeric" }
+        ).format(today);
+    } catch {
+        hijri.textContent = "1448";
+    }
+})();
+</script>
